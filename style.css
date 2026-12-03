@@ -462,3 +462,18 @@ main > section { padding: 0 24px; }
 .ladder td:nth-child(3) { white-space: nowrap; }
 .ladder td.muted { color: var(--muted, #8b8d96); }
 .ladder .rank { white-space: nowrap; }
+
+/* The five athletes at the top (3 Dec) */
+.lineup { display: flex; justify-content: center; gap: 6px; max-width: 640px; margin: 8px auto 34px; }
+.lineup figure { margin: 0; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.lineup img { width: 100%; max-width: 118px; height: auto; display: block; }
+.lineup figcaption { margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; }
+.lineup figcaption span { font-size: 14px; font-weight: 900; font-style: italic; letter-spacing: -0.2px; }
+.lineup figcaption small { font-size: 11px; font-weight: 700; color: var(--muted, #8b8d96); }
+.lt-rookie { color: var(--text); }
+.lt-hustlr { color: var(--gold); }
+@media (max-width: 480px) {
+  .lineup { gap: 2px; margin-bottom: 26px; }
+  .lineup figcaption span { font-size: 12px; }
+  .lineup figcaption small { font-size: 10px; }
+}
