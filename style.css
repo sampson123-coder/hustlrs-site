@@ -451,3 +451,14 @@ main > section { padding: 0 24px; }
   .wl-row { flex-direction: column; }
   .waitlist .btn { justify-content: center; }
 }
+
+/* The Hustle Ladder table (3 Dec) */
+.ladder-block { padding-top: 0; }
+.ladder-wrap { margin-top: 0; max-width: 1000px; margin-left: auto; margin-right: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ladder { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35; }
+.ladder th { text-align: left; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted, #8b8d96); padding: 0 10px 10px 0; white-space: nowrap; }
+.ladder td { white-space: nowrap; padding: 12px 18px 12px 0; border-top: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+.ladder td:nth-child(2) { font-weight: 800; white-space: nowrap; }
+.ladder td:nth-child(3) { white-space: nowrap; }
+.ladder td.muted { color: var(--muted, #8b8d96); }
+.ladder .rank { white-space: nowrap; }
