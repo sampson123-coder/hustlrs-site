@@ -19,11 +19,11 @@
     body{
       background:var(--bg); color:var(--text);
       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      min-height:100vh; box-sizing:border-box; display:flex; align-items:center; justify-content:center;
       padding:24px 16px; -webkit-font-smoothing:antialiased;
     }
     .card{
-      width:100%; max-width:420px; background:var(--surface);
+      width:100%; max-width:420px; box-sizing:border-box; background:var(--surface);
       border:1px solid var(--border); border-radius:20px;
       padding:34px 24px 28px; text-align:center;
     }
@@ -45,6 +45,10 @@
     .btn:hover{opacity:0.9}
     .soon{font-size:14px; color:var(--muted); margin:20px 0 0}
     .soon b{color:var(--text)}
+    .store{background:#fff; color:#000; display:flex; align-items:center; justify-content:center; gap:8px}
+    .store img{height:20px}
+    .again{color:var(--text)}
+    .pic{display:block; width:180px; margin:0 auto 14px; border-radius:20px}
     .foot{font-size:13px; color:var(--dim); margin:22px 0 0}
     .foot a{color:var(--muted)}
   </style>
@@ -71,7 +75,7 @@
         appLink = 'hustlrs://friend/' + friend[1];
         kicker = 'Friend invite';
         title = "You've been invited to Hustlrs";
-        body = 'Weekly step challenges with your mates. Open the app to accept.';
+        body = null;  // no extra line (his call, 4 Dec, canvas I1)
       } else if (hustle) {
         appLink = 'hustlrs://hustle/' + hustle[1] + '/' + hustle[2];
         kicker = 'Challenge';
@@ -98,15 +102,31 @@
       card.appendChild(mark);
       card.appendChild(el('p', 'kicker', kicker));
       card.appendChild(el('h1', null, title));
-      card.appendChild(el('p', null, body));
-
-      var open = el('a', 'btn', 'Open in Hustlrs');
-      open.href = appLink;
-      card.appendChild(open);
-
-      var soon = el('p', 'soon', "Don't have the app yet? ");
-      soon.appendChild(el('b', null, 'Coming soon to the App Store.'));
-      card.appendChild(soon);
+      if (friend) {
+        // No app yet (if they had it, the link opens the app): download it,
+        // then tap the link again (his design, 4 Dec, canvas I1).
+        var pic = el('img', 'pic');
+        pic.src = '/img/athlete-pair-rookie.png';
+        pic.alt = '';
+        card.insertBefore(pic, card.querySelector('.kicker'));
+        var store = el('a', 'btn store');
+        store.href = 'https://apps.apple.com/gb/app/hustlrs/id6792263943';
+        var logo = el('img');
+        logo.src = '/img/email/apple-black.png';
+        logo.alt = '';
+        store.appendChild(logo);
+        store.appendChild(document.createTextNode('Download on the App Store'));
+        card.appendChild(store);
+        card.appendChild(el('p', 'soon again', 'New to Hustlrs? After you sign up, tap the link again to add your friend.'));
+      } else {
+        card.appendChild(el('p', null, body));
+        var open = el('a', 'btn', 'Open in Hustlrs');
+        open.href = appLink;
+        card.appendChild(open);
+        var soon = el('p', 'soon', "Don't have the app yet? ");
+        soon.appendChild(el('b', null, 'Coming soon to the App Store.'));
+        card.appendChild(soon);
+      }
 
       var foot = el('p', 'foot');
       var terms = el('a', null, 'Terms');
