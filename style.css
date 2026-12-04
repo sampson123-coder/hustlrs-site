@@ -445,7 +445,7 @@ main > section { padding: 0 24px; }
 .waitlist .btn { border: 0; cursor: pointer; font-family: inherit; white-space: nowrap; }
 .waitlist .btn:disabled { opacity: 0.6; cursor: default; }
 .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.wl-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+.wl-note { font-size: 13px; color: var(--gold); margin-top: 12px; }
 .wl-ok { color: var(--green); font-size: 15px; font-weight: 600; }
 .wl-err { color: #ff6b6b; }
 @media (max-width: 480px) {
