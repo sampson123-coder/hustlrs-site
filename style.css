@@ -121,6 +121,11 @@ main > section { padding: 0 24px; }
   font-size: clamp(18px, 2.4vw, 22px); color: var(--muted);
   max-width: 560px; margin: 0 auto 34px; line-height: 1.4;
 }
+/* Hero story line: one sentence per line (his call, 4 Dec). */
+.hero-story { max-width: none; }
+.hero-story span { display: block; text-wrap: balance; }
+/* Launching 1 January, a little bigger in the hero (his call, 4 Dec). */
+.hero .eyebrow { font-size: 16px; letter-spacing: 2px; }
 .hero-meta { font-size: 13px; color: var(--dim); margin-top: 16px; }
 
 .hero-phones {
