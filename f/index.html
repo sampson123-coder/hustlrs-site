@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join me on Hustlrs</title>
+  <!-- Friend links (/f/...) are served by this page: the card that message
+       apps show (his design, 5 Dec, canvas F3). Crawlers do not run the
+       script below, so these tags are static. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hustlrs">
+  <meta property="og:title" content="Join me on Hustlrs">
+  <meta property="og:description" content="Let's get fit together.">
+  <meta property="og:image" content="https://hustlrs.co/img/og-invite.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Join me on Hustlrs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Join me on Hustlrs">
+  <meta name="twitter:image" content="https://hustlrs.co/img/og-invite.png?v=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico?v=4" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+  <style>
+    :root{
+      --bg:#0a0b0d; --surface:#131418; --border:#20222a;
+      --text:#f4f5f7; --muted:#8b9098; --dim:#5d626b;
+      --gold:#eeab21; --green:#3abc70;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{
+      background:var(--bg); color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      min-height:100vh; box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+      padding:24px 16px; -webkit-font-smoothing:antialiased;
+    }
+    .card{
+      width:100%; max-width:420px; box-sizing:border-box; background:var(--surface);
+      border:1px solid var(--border); border-radius:20px;
+      padding:34px 24px 28px; text-align:center;
+    }
+    .wordmark{
+      font-size:24px; font-weight:900; font-style:italic; letter-spacing:-0.6px;
+      color:var(--text); text-decoration:none; display:inline-block; margin-bottom:22px;
+    }
+    .kicker{
+      font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase;
+      color:var(--gold); margin:0 0 10px;
+    }
+    h1{font-size:26px; font-weight:900; letter-spacing:-0.6px; line-height:1.15; margin:0 0 10px}
+    p{font-size:15px; color:var(--muted); line-height:1.5; margin:0 0 24px}
+    .btn{
+      display:block; width:100%; padding:16px; border-radius:999px;
+      font-size:17px; font-weight:800; text-decoration:none; text-align:center;
+      background:var(--gold); color:#0a0b0d;
+    }
+    .btn:hover{opacity:0.9}
+    .soon{font-size:14px; color:var(--muted); margin:20px 0 0}
+    .soon b{color:var(--text)}
+    .store{background:#fff; color:#000; display:flex; align-items:center; justify-content:center; gap:8px}
+    .store img{height:20px}
+    .again{color:var(--text)}
+    .pic{display:block; width:180px; margin:0 auto 14px; border-radius:20px}
+    .foot{font-size:13px; color:var(--dim); margin:22px 0 0}
+    .foot a{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <a class="wordmark" href="/">Hustlrs</a>
+    <h1>Page not found</h1>
+    <p>That link doesn't lead anywhere. Head back to the homepage.</p>
+    <a class="btn" href="/">Go to Hustlrs</a>
+  </main>
+
+  <script>
+    (function () {
+      // Invite links: /f/<token> (friend) and /h/<pin>/<token> (hustle).
+      // Only strictly validated values are ever used to build the app URL,
+      // and nothing from the path is written into the page.
+      var path = location.pathname;
+      var friend = /^\/f\/([A-Za-z0-9]{6,40})\/?$/.exec(path);
+      // New format (5 Dec): /f/?t=<token>, a normal page so message apps
+      // show the preview card.
+      if (!friend && /^\/f\/(index\.html)?$/.test(path)) {
+        var t = new URLSearchParams(location.search).get('t') || '';
+        if (/^[A-Za-z0-9]{6,40}$/.test(t)) friend = [null, t];
+      }
+      var hustle = /^\/h\/([0-9]{4,8})\/([A-Za-z0-9]{6,40})\/?$/.exec(path);
+
+      var appLink, kicker, title, body;
+      if (friend) {
+        appLink = 'hustlrs://friend/' + friend[1];
+        kicker = 'Friend invite';
+        title = "You've been invited to Hustlrs";
+        body = null;  // no extra line (his call, 4 Dec, canvas I1)
+      } else if (hustle) {
+        appLink = 'hustlrs://hustle/' + hustle[1] + '/' + hustle[2];
+        kicker = 'Challenge';
+        title = "You've been challenged on Hustlrs";
+        body = 'Most steps by Sunday wins. The loser does the forfeit. Open the app to accept.';
+      } else {
+        return; // normal 404, already rendered above
+      }
+
+      document.title = title;
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      }
+
+      var card = document.getElementById('card');
+      while (card.firstChild) card.removeChild(card.firstChild);
+
+      var mark = el('a', 'wordmark', 'Hustlrs');
+      mark.href = '/';
+      card.appendChild(mark);
+      card.appendChild(el('p', 'kicker', kicker));
+      card.appendChild(el('h1', null, title));
+      if (friend) {
+        // No app yet (if they had it, the link opens the app): download it,
+        // then tap the link again (his design, 4 Dec, canvas I1).
+        var pic = el('img', 'pic');
+        pic.src = '/img/athlete-pair-rookie.png';
+        pic.alt = '';
+        card.insertBefore(pic, card.querySelector('.kicker'));
+        var store = el('a', 'btn store');
+        store.href = 'https://apps.apple.com/gb/app/hustlrs/id6792263943';
+        var logo = el('img');
+        logo.src = '/img/email/apple-black.png';
+        logo.alt = '';
+        store.appendChild(logo);
+        store.appendChild(document.createTextNode('Download on the App Store'));
+        card.appendChild(store);
+        card.appendChild(el('p', 'soon again', 'New to Hustlrs? After you sign up, tap the link again to add your friend.'));
+      } else {
+        card.appendChild(el('p', null, body));
+        var open = el('a', 'btn', 'Open in Hustlrs');
+        open.href = appLink;
+        card.appendChild(open);
+        var soon = el('p', 'soon', "Don't have the app yet? ");
+        soon.appendChild(el('b', null, 'Coming soon to the App Store.'));
+        card.appendChild(soon);
+      }
+
+      var foot = el('p', 'foot');
+      var terms = el('a', null, 'Terms');
+      terms.href = '/terms.html';
+      var privacy = el('a', null, 'Privacy');
+      privacy.href = '/privacy.html';
+      foot.appendChild(terms);
+      foot.appendChild(document.createTextNode(' · '));
+      foot.appendChild(privacy);
+      card.appendChild(foot);
+    })();
+  </script>
+</body>
+</html>

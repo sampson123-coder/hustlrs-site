@@ -82,6 +82,12 @@
       // and nothing from the path is written into the page.
       var path = location.pathname;
       var friend = /^\/f\/([A-Za-z0-9]{6,40})\/?$/.exec(path);
+      // New format (5 Dec): /f/?t=<token>, a normal page so message apps
+      // show the preview card.
+      if (!friend && /^\/f\/(index\.html)?$/.test(path)) {
+        var t = new URLSearchParams(location.search).get('t') || '';
+        if (/^[A-Za-z0-9]{6,40}$/.test(t)) friend = [null, t];
+      }
       var hustle = /^\/h\/([0-9]{4,8})\/([A-Za-z0-9]{6,40})\/?$/.exec(path);
 
       var appLink, kicker, title, body;
