@@ -130,12 +130,14 @@
         pic.alt = '';
         card.insertBefore(pic, card.querySelector('.kicker'));
         var store = el('a', 'btn store');
-        store.href = 'https://apps.apple.com/gb/app/hustlrs/id6792263943';
+        // Until 1 Jan 2027: the TestFlight beta; from launch: the App Store (his call, 6 Dec).
+        var beta = Date.now() < Date.UTC(2027, 0, 1);
+        store.href = beta ? 'https://testflight.apple.com/join/QhdA7p4V' : 'https://apps.apple.com/gb/app/hustlrs/id6792263943';
         var logo = el('img');
         logo.src = '/img/email/apple-black.png';
         logo.alt = '';
         store.appendChild(logo);
-        store.appendChild(document.createTextNode('Download on the App Store'));
+        store.appendChild(document.createTextNode(beta ? 'Join the beta' : 'Download on the App Store'));
         card.appendChild(store);
         card.appendChild(el('p', 'soon again', 'New to Hustlrs? After you sign up, tap the link again to add your friend.'));
       } else {
