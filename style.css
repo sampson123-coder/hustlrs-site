@@ -519,7 +519,7 @@ main > section { padding: 0 24px; }
 }
 
 /* Beta (6 Dec, his layout): main button to TestFlight, the email box under it. */
-.beta-cta { text-align: center; margin-bottom: 18px; }
+.beta-cta { text-align: center; margin-bottom: 32px; }   /* more room above the email box (his call) */
 .btn-beta { font-size: 17px; padding: 16px 30px; }
 .beta-note { font-size: 14px; color: var(--gold); font-weight: 600; margin-top: 12px; }
 .wl-or { font-size: 14px; color: var(--gold); font-weight: 600; margin-top: 18px; }
