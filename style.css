@@ -522,4 +522,4 @@ main > section { padding: 0 24px; }
 .beta-cta { text-align: center; margin-bottom: 18px; }
 .btn-beta { font-size: 17px; padding: 16px 30px; }
 .beta-note { font-size: 14px; color: var(--gold); font-weight: 600; margin-top: 12px; }
-.wl-or { font-size: 13px; color: var(--muted, #8d8f97); margin-top: 18px; }
+.wl-or { font-size: 14px; color: var(--gold); font-weight: 600; margin-top: 18px; }
